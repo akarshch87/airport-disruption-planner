@@ -1,6 +1,6 @@
 # Airport Disruption Planner
 
-A historical flight disruption analysis for airport operations planning. The project compares a simple probabilistic model with an airport average, then translates expected disruptions into an illustrative hourly workload scenario. It runs entirely on the Python standard library.
+A flight disruption analysis and airport conditions dashboard for airport operations planning. The project compares a simple probabilistic model with an airport average, then translates expected disruptions into an illustrative hourly workload scenario. It runs entirely on the Python standard library.
 
 ## What it does
 
@@ -13,6 +13,10 @@ A historical flight disruption analysis for airport operations planning. The pro
 A disruption means a cancellation, diversion or arrival at least 15 minutes late. Cancellation and diversion are included in this project's composite measure; the 15 minute threshold applies to arrival delay.
 
 ## Current airport conditions
+
+[View the Newark airport conditions dashboard](https://akarshch87.github.io/airport-disruption-planner/)
+
+The published page is refreshed by a scheduled GitHub Actions workflow approximately every 30 minutes. GitHub schedules may be delayed, so always check the displayed snapshot time.
 
 `conditions.py` retrieves current FAA airport advisories and NOAA aviation weather reports, then creates a timestamped HTML page and JSON snapshot. It does not require an API key. The data sources can be unavailable, and an absent advisory is not proof of normal operations.
 
