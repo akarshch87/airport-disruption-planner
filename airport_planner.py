@@ -7,7 +7,7 @@ import json
 import math
 import random
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 REQUIRED = ("FL_DATE", "DEST", "CRS_ARR_TIME", "CANCELLED", "DIVERTED", "ARR_DELAY_NEW")
@@ -26,7 +26,11 @@ def canonical_name(value):
 def clean_row(row):
     row = {canonical_name(k): v for k, v in row.items() if k is not None}
     try:
-        day = date.fromisoformat(str(row["FL_DATE"]).strip())
+        raw_date = str(row["FL_DATE"]).strip()
+        try:
+            day = date.fromisoformat(raw_date)
+        except ValueError:
+            day = datetime.strptime(raw_date, "%m/%d/%Y %I:%M:%S %p").date()
         airport = str(row["DEST"]).strip().upper()
         raw_time = str(row["CRS_ARR_TIME"]).strip()
         numeric_time = float(raw_time)

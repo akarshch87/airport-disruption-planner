@@ -12,6 +12,22 @@ A historical flight disruption analysis for airport operations planning. The pro
 
 A disruption means a cancellation, diversion or arrival at least 15 minutes late. Cancellation and diversion are included in this project's composite measure; the 15 minute threshold applies to arrival delay.
 
+## Historical evaluation
+
+An evaluation using BTS reporting carrier records for Newark arrivals from January through June 2026 produced the following results:
+
+| Measure | Result |
+| --- | --- |
+| Training period | January 1 through April 24, 2026 |
+| Training flights | 38,511 |
+| Excluded gap | 30 calendar days, 10,034 flights |
+| Test period | May 25 through June 30, 2026 |
+| Test flights | 12,288 |
+| Baseline Brier score | 0.16480 |
+| Model Brier score | 0.15599 |
+
+The model scored better than the baseline in this one test period. This does not establish that it will outperform in other seasons or airports. The flight records were downloaded from the BTS table linked below on December 1, 2026. The raw data is not included in the repository. The complete numerical report is available in `evaluation_results.json`.
+
 ## Requirements
 
 Python 3.10 or later. No packages or credentials are required.
@@ -63,7 +79,7 @@ python -m unittest -v
 
 ## Interpretation and limitations
 
-The test is retrospective. The input schedule is assumed to be available ahead of time. The reporting gap is a sensitivity assumption, not proof that the training data was published by the forecast date. BTS describes its reporting and release process [here](https://www.bts.gov/explore-topics-and-geography/topics/airline-time-performance-and-causes-flight-delays). Data covers reporting carriers and does not represent all flights.
+The test is retrospective. Flight dates and schedules are taken from the downloaded historical records, and the data was downloaded after the test period. The input schedule is assumed to be available ahead of time. The reporting gap is a sensitivity assumption, not proof that the training data was published by the forecast date. BTS describes its reporting and release process [here](https://www.bts.gov/explore-topics-and-geography/topics/airline-time-performance-and-causes-flight-delays). Data covers reporting carriers and does not represent all flights.
 
 The BTS flight date generally represents the departure date. An overnight flight can therefore appear on a different date from its scheduled arrival. Cancelled and diverted flights are attributed to the original scheduled destination and hour. The program does not use weather or live flight updates.
 

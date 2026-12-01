@@ -30,6 +30,10 @@ class FlightInputTests(unittest.TestCase):
         self.row.update(Cancelled="1", ArrDelayMinutes="")
         self.assertEqual(planner.clean_row(self.row)[-1], 1)
 
+    def test_bts_export_timestamp_is_accepted(self):
+        self.row["FlightDate"] = "1/1/2025 12:00:00 AM"
+        self.assertEqual(planner.clean_row(self.row)[0], date(2025, 1, 1))
+
     def test_bad_values_are_rejected(self):
         for key, value in (("CRSArrTime", "123.5"), ("CRSArrTime", "1260"),
                            ("Cancelled", "2"), ("ArrDelayMinutes", "nan"),

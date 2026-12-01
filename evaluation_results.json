@@ -1,0 +1,686 @@
+{
+  "source": "User supplied historical flight records",
+  "airport": "EWR",
+  "target": "Cancellation, diversion, or arrival at least 15 minutes late",
+  "cutoff": "2026-05-25",
+  "gap_days": 30,
+  "gap_flights": 10034,
+  "training_flights": 38511,
+  "test_flights": 12288,
+  "train_start": "2026-01-01",
+  "train_end": "2026-04-24",
+  "test_end": "2026-06-30",
+  "rejected_rows": 0,
+  "training_disruption_rate": 0.23814,
+  "baseline_brier": 0.1648,
+  "model_brier": 0.15599,
+  "model": "Smoothed historical disruption rate by scheduled local arrival hour and weekday",
+  "assumptions": {
+    "customers_per_disrupted_flight": 2,
+    "customers_per_vehicle_unit": 1,
+    "customers_per_agent_unit": 4
+  },
+  "scenario_days": 3,
+  "windows": [
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 0,
+      "flights": 7,
+      "observed_disruptions": 0,
+      "expected_disruptions": 3.15,
+      "illustrative_customers": 6.31,
+      "illustrative_vehicle_units": 7,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 1,
+      "flights": 3,
+      "observed_disruptions": 1,
+      "expected_disruptions": 1.35,
+      "illustrative_customers": 2.7,
+      "illustrative_vehicle_units": 3,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 4,
+      "flights": 1,
+      "observed_disruptions": 0,
+      "expected_disruptions": 0.21,
+      "illustrative_customers": 0.42,
+      "illustrative_vehicle_units": 1,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 5,
+      "flights": 8,
+      "observed_disruptions": 1,
+      "expected_disruptions": 1.67,
+      "illustrative_customers": 3.33,
+      "illustrative_vehicle_units": 4,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 6,
+      "flights": 5,
+      "observed_disruptions": 0,
+      "expected_disruptions": 1.04,
+      "illustrative_customers": 2.08,
+      "illustrative_vehicle_units": 3,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 7,
+      "flights": 16,
+      "observed_disruptions": 1,
+      "expected_disruptions": 3.33,
+      "illustrative_customers": 6.66,
+      "illustrative_vehicle_units": 7,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 8,
+      "flights": 18,
+      "observed_disruptions": 3,
+      "expected_disruptions": 3.68,
+      "illustrative_customers": 7.37,
+      "illustrative_vehicle_units": 8,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 9,
+      "flights": 22,
+      "observed_disruptions": 5,
+      "expected_disruptions": 4.5,
+      "illustrative_customers": 9.01,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 10,
+      "flights": 18,
+      "observed_disruptions": 3,
+      "expected_disruptions": 3.68,
+      "illustrative_customers": 7.37,
+      "illustrative_vehicle_units": 8,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 11,
+      "flights": 20,
+      "observed_disruptions": 0,
+      "expected_disruptions": 4.09,
+      "illustrative_customers": 8.19,
+      "illustrative_vehicle_units": 9,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 12,
+      "flights": 12,
+      "observed_disruptions": 7,
+      "expected_disruptions": 2.86,
+      "illustrative_customers": 5.72,
+      "illustrative_vehicle_units": 6,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 13,
+      "flights": 12,
+      "observed_disruptions": 6,
+      "expected_disruptions": 2.86,
+      "illustrative_customers": 5.72,
+      "illustrative_vehicle_units": 6,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 14,
+      "flights": 18,
+      "observed_disruptions": 7,
+      "expected_disruptions": 4.29,
+      "illustrative_customers": 8.57,
+      "illustrative_vehicle_units": 9,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 15,
+      "flights": 22,
+      "observed_disruptions": 2,
+      "expected_disruptions": 5.24,
+      "illustrative_customers": 10.48,
+      "illustrative_vehicle_units": 11,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 16,
+      "flights": 19,
+      "observed_disruptions": 6,
+      "expected_disruptions": 7.48,
+      "illustrative_customers": 14.97,
+      "illustrative_vehicle_units": 15,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 17,
+      "flights": 19,
+      "observed_disruptions": 1,
+      "expected_disruptions": 7.48,
+      "illustrative_customers": 14.97,
+      "illustrative_vehicle_units": 15,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 18,
+      "flights": 16,
+      "observed_disruptions": 3,
+      "expected_disruptions": 6.3,
+      "illustrative_customers": 12.6,
+      "illustrative_vehicle_units": 13,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 19,
+      "flights": 22,
+      "observed_disruptions": 6,
+      "expected_disruptions": 8.66,
+      "illustrative_customers": 17.33,
+      "illustrative_vehicle_units": 18,
+      "illustrative_agent_units": 5
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 20,
+      "flights": 21,
+      "observed_disruptions": 4,
+      "expected_disruptions": 10.61,
+      "illustrative_customers": 21.22,
+      "illustrative_vehicle_units": 22,
+      "illustrative_agent_units": 6
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 21,
+      "flights": 19,
+      "observed_disruptions": 12,
+      "expected_disruptions": 9.6,
+      "illustrative_customers": 19.2,
+      "illustrative_vehicle_units": 20,
+      "illustrative_agent_units": 5
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 22,
+      "flights": 15,
+      "observed_disruptions": 3,
+      "expected_disruptions": 7.58,
+      "illustrative_customers": 15.16,
+      "illustrative_vehicle_units": 16,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-28",
+      "scheduled_arrival_hour": 23,
+      "flights": 18,
+      "observed_disruptions": 5,
+      "expected_disruptions": 9.09,
+      "illustrative_customers": 18.19,
+      "illustrative_vehicle_units": 19,
+      "illustrative_agent_units": 5
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 0,
+      "flights": 7,
+      "observed_disruptions": 1,
+      "expected_disruptions": 2.47,
+      "illustrative_customers": 4.95,
+      "illustrative_vehicle_units": 5,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 1,
+      "flights": 3,
+      "observed_disruptions": 1,
+      "expected_disruptions": 1.06,
+      "illustrative_customers": 2.12,
+      "illustrative_vehicle_units": 3,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 4,
+      "flights": 1,
+      "observed_disruptions": 1,
+      "expected_disruptions": 0.25,
+      "illustrative_customers": 0.51,
+      "illustrative_vehicle_units": 1,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 5,
+      "flights": 8,
+      "observed_disruptions": 1,
+      "expected_disruptions": 2.03,
+      "illustrative_customers": 4.07,
+      "illustrative_vehicle_units": 5,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 6,
+      "flights": 5,
+      "observed_disruptions": 1,
+      "expected_disruptions": 1.27,
+      "illustrative_customers": 2.54,
+      "illustrative_vehicle_units": 3,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 7,
+      "flights": 18,
+      "observed_disruptions": 3,
+      "expected_disruptions": 4.58,
+      "illustrative_customers": 9.15,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 8,
+      "flights": 18,
+      "observed_disruptions": 0,
+      "expected_disruptions": 4.8,
+      "illustrative_customers": 9.6,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 9,
+      "flights": 21,
+      "observed_disruptions": 0,
+      "expected_disruptions": 5.6,
+      "illustrative_customers": 11.2,
+      "illustrative_vehicle_units": 12,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 10,
+      "flights": 18,
+      "observed_disruptions": 1,
+      "expected_disruptions": 4.8,
+      "illustrative_customers": 9.6,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 11,
+      "flights": 20,
+      "observed_disruptions": 1,
+      "expected_disruptions": 5.33,
+      "illustrative_customers": 10.67,
+      "illustrative_vehicle_units": 11,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 12,
+      "flights": 12,
+      "observed_disruptions": 2,
+      "expected_disruptions": 3.32,
+      "illustrative_customers": 6.65,
+      "illustrative_vehicle_units": 7,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 13,
+      "flights": 13,
+      "observed_disruptions": 0,
+      "expected_disruptions": 3.6,
+      "illustrative_customers": 7.2,
+      "illustrative_vehicle_units": 8,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 14,
+      "flights": 17,
+      "observed_disruptions": 2,
+      "expected_disruptions": 4.71,
+      "illustrative_customers": 9.41,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 15,
+      "flights": 22,
+      "observed_disruptions": 1,
+      "expected_disruptions": 6.09,
+      "illustrative_customers": 12.18,
+      "illustrative_vehicle_units": 13,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 16,
+      "flights": 19,
+      "observed_disruptions": 2,
+      "expected_disruptions": 6.47,
+      "illustrative_customers": 12.94,
+      "illustrative_vehicle_units": 13,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 17,
+      "flights": 19,
+      "observed_disruptions": 3,
+      "expected_disruptions": 6.47,
+      "illustrative_customers": 12.94,
+      "illustrative_vehicle_units": 13,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 18,
+      "flights": 17,
+      "observed_disruptions": 3,
+      "expected_disruptions": 5.79,
+      "illustrative_customers": 11.57,
+      "illustrative_vehicle_units": 12,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 19,
+      "flights": 22,
+      "observed_disruptions": 4,
+      "expected_disruptions": 7.49,
+      "illustrative_customers": 14.98,
+      "illustrative_vehicle_units": 15,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 20,
+      "flights": 23,
+      "observed_disruptions": 1,
+      "expected_disruptions": 8.59,
+      "illustrative_customers": 17.17,
+      "illustrative_vehicle_units": 18,
+      "illustrative_agent_units": 5
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 21,
+      "flights": 21,
+      "observed_disruptions": 2,
+      "expected_disruptions": 7.84,
+      "illustrative_customers": 15.68,
+      "illustrative_vehicle_units": 16,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 22,
+      "flights": 14,
+      "observed_disruptions": 2,
+      "expected_disruptions": 5.23,
+      "illustrative_customers": 10.45,
+      "illustrative_vehicle_units": 11,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-29",
+      "scheduled_arrival_hour": 23,
+      "flights": 17,
+      "observed_disruptions": 4,
+      "expected_disruptions": 6.35,
+      "illustrative_customers": 12.69,
+      "illustrative_vehicle_units": 13,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 0,
+      "flights": 6,
+      "observed_disruptions": 1,
+      "expected_disruptions": 1.42,
+      "illustrative_customers": 2.83,
+      "illustrative_vehicle_units": 3,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 1,
+      "flights": 3,
+      "observed_disruptions": 1,
+      "expected_disruptions": 0.71,
+      "illustrative_customers": 1.42,
+      "illustrative_vehicle_units": 2,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 4,
+      "flights": 1,
+      "observed_disruptions": 0,
+      "expected_disruptions": 0.17,
+      "illustrative_customers": 0.33,
+      "illustrative_vehicle_units": 1,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 5,
+      "flights": 8,
+      "observed_disruptions": 1,
+      "expected_disruptions": 1.32,
+      "illustrative_customers": 2.64,
+      "illustrative_vehicle_units": 3,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 6,
+      "flights": 4,
+      "observed_disruptions": 1,
+      "expected_disruptions": 0.66,
+      "illustrative_customers": 1.32,
+      "illustrative_vehicle_units": 2,
+      "illustrative_agent_units": 1
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 7,
+      "flights": 18,
+      "observed_disruptions": 1,
+      "expected_disruptions": 2.97,
+      "illustrative_customers": 5.95,
+      "illustrative_vehicle_units": 6,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 8,
+      "flights": 18,
+      "observed_disruptions": 0,
+      "expected_disruptions": 2.79,
+      "illustrative_customers": 5.58,
+      "illustrative_vehicle_units": 6,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 9,
+      "flights": 18,
+      "observed_disruptions": 1,
+      "expected_disruptions": 2.79,
+      "illustrative_customers": 5.58,
+      "illustrative_vehicle_units": 6,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 10,
+      "flights": 17,
+      "observed_disruptions": 2,
+      "expected_disruptions": 2.64,
+      "illustrative_customers": 5.27,
+      "illustrative_vehicle_units": 6,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 11,
+      "flights": 20,
+      "observed_disruptions": 0,
+      "expected_disruptions": 3.1,
+      "illustrative_customers": 6.2,
+      "illustrative_vehicle_units": 7,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 12,
+      "flights": 12,
+      "observed_disruptions": 1,
+      "expected_disruptions": 2.27,
+      "illustrative_customers": 4.53,
+      "illustrative_vehicle_units": 5,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 13,
+      "flights": 12,
+      "observed_disruptions": 0,
+      "expected_disruptions": 2.27,
+      "illustrative_customers": 4.53,
+      "illustrative_vehicle_units": 5,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 14,
+      "flights": 19,
+      "observed_disruptions": 1,
+      "expected_disruptions": 3.59,
+      "illustrative_customers": 7.18,
+      "illustrative_vehicle_units": 8,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 15,
+      "flights": 22,
+      "observed_disruptions": 1,
+      "expected_disruptions": 4.16,
+      "illustrative_customers": 8.31,
+      "illustrative_vehicle_units": 9,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 16,
+      "flights": 19,
+      "observed_disruptions": 3,
+      "expected_disruptions": 4.73,
+      "illustrative_customers": 9.47,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 17,
+      "flights": 20,
+      "observed_disruptions": 4,
+      "expected_disruptions": 4.98,
+      "illustrative_customers": 9.97,
+      "illustrative_vehicle_units": 10,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 18,
+      "flights": 15,
+      "observed_disruptions": 2,
+      "expected_disruptions": 3.74,
+      "illustrative_customers": 7.48,
+      "illustrative_vehicle_units": 8,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 19,
+      "flights": 22,
+      "observed_disruptions": 5,
+      "expected_disruptions": 5.48,
+      "illustrative_customers": 10.96,
+      "illustrative_vehicle_units": 11,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 20,
+      "flights": 22,
+      "observed_disruptions": 2,
+      "expected_disruptions": 6.21,
+      "illustrative_customers": 12.42,
+      "illustrative_vehicle_units": 13,
+      "illustrative_agent_units": 4
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 21,
+      "flights": 21,
+      "observed_disruptions": 5,
+      "expected_disruptions": 5.93,
+      "illustrative_customers": 11.85,
+      "illustrative_vehicle_units": 12,
+      "illustrative_agent_units": 3
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 22,
+      "flights": 14,
+      "observed_disruptions": 1,
+      "expected_disruptions": 3.95,
+      "illustrative_customers": 7.9,
+      "illustrative_vehicle_units": 8,
+      "illustrative_agent_units": 2
+    },
+    {
+      "date": "2026-06-30",
+      "scheduled_arrival_hour": 23,
+      "flights": 18,
+      "observed_disruptions": 3,
+      "expected_disruptions": 5.08,
+      "illustrative_customers": 10.16,
+      "illustrative_vehicle_units": 11,
+      "illustrative_agent_units": 3
+    }
+  ]
+}
