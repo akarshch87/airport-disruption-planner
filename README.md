@@ -12,6 +12,26 @@ A historical flight disruption analysis for airport operations planning. The pro
 
 A disruption means a cancellation, diversion or arrival at least 15 minutes late. Cancellation and diversion are included in this project's composite measure; the 15 minute threshold applies to arrival delay.
 
+## Current airport conditions
+
+`conditions.py` retrieves current FAA airport advisories and NOAA aviation weather reports, then creates a timestamped HTML page and JSON snapshot. It does not require an API key. The data sources can be unavailable, and an absent advisory is not proof of normal operations.
+
+```powershell
+python conditions.py --airport EWR --station KEWR --output site
+```
+
+The airport is an FAA code and the station is the corresponding four character aviation weather identifier. Open `site/index.html` to view the generated snapshot. Refresh it by running the command again. The airport conditions feed does not provide individual flight status, rental bookings or fleet availability.
+
+## Forecast a supplied schedule
+
+`forecast.py` scores a user supplied schedule without needing outcomes for those future flights. The CSV must contain `FlightDate`, `Dest` and `CRSArrTime`. A separate file or files must contain historical flight outcomes. Forecast dates must be on or after the specified date.
+
+```powershell
+python forecast.py --history data/january.csv data/february.csv --schedule schedule.csv --as-of 2026-06-01 --airport EWR --output forecast.json
+```
+
+The default 60 day gap excludes recent history but does not guarantee historical publication dates. The schedule must be obtained separately, and its completeness and duplicates are not verified. The forecast does not incorporate current advisories or weather. These data sources are presented separately because their effects on flight disruptions have not been modeled.
+
 ## Historical evaluation
 
 An evaluation using BTS reporting carrier records for Newark arrivals from January through June 2026 produced the following results:
