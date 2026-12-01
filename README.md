@@ -1,0 +1,70 @@
+# Airport Disruption Planner
+
+A historical flight disruption analysis for airport operations planning. The project compares a simple probabilistic model with an airport average, then translates expected disruptions into an illustrative hourly workload scenario. It runs entirely on the Python standard library.
+
+## What it does
+
+1. Reads flight records for one destination airport and validates dates, scheduled times and outcomes.
+2. Holds out the final 20 percent of observed flight dates for testing and excludes a configurable calendar gap before the test period.
+3. Estimates disruption probability from historical weekday and scheduled arrival time patterns, with smoothing toward the overall training rate.
+4. Compares the model with the overall training rate using Brier score. Lower is better.
+5. Produces an HTML report and a machine readable JSON file with hourly scenarios.
+
+A disruption means a cancellation, diversion or arrival at least 15 minutes late. Cancellation and diversion are included in this project's composite measure; the 15 minute threshold applies to arrival delay.
+
+## Requirements
+
+Python 3.10 or later. No packages or credentials are required.
+
+## Run an example
+
+```powershell
+python airport_planner.py --demo --output output
+```
+
+Open `output/report.html`. The example records are generated and do not represent actual flights or rental demand.
+
+## Run with historical flights
+
+Download flight level CSV data from the [Bureau of Transportation Statistics on time performance table](https://www.transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=&gnoyr_VQ=FGJ). Include these columns:
+
+| BTS column | Also accepted | Meaning |
+| --- | --- | --- |
+| FlightDate | FL_DATE | Flight date |
+| Dest | DEST | Scheduled destination airport code |
+| CRSArrTime | CRS_ARR_TIME | Scheduled local arrival time as HHMM |
+| Cancelled | CANCELLED | Cancellation indicator |
+| Diverted | DIVERTED | Diversion indicator |
+| ArrDelayMinutes | ARR_DELAY_NEW | Nonnegative arrival delay in minutes |
+
+```powershell
+python airport_planner.py --input data/january.csv data/february.csv --airport EWR --output output
+```
+
+Use several months or more of data for a meaningful holdout. Invalid rows are skipped and counted. Cancellation and diversion rows do not require an arrival delay. Files are processed locally; the program does not download data or upload it elsewhere.
+
+## Options
+
+| Option | Purpose | Default |
+| --- | --- | --- |
+| `--gap-days` | Calendar days excluded immediately before the test period | 30 |
+| `--scenario-days` | Number of test dates shown in the report | 3 |
+| `--customers-per-disruption` | Hypothetical customer multiplier per disrupted flight | 2 |
+| `--customers-per-vehicle-unit` | Customers represented by one vehicle workload unit | 1 |
+| `--customers-per-agent-unit` | Customers represented by one agent workload unit per hour | 4 |
+
+Run `python airport_planner.py --help` for the full command line. A larger gap may require more historical data.
+
+## Run the tests
+
+```powershell
+python -m unittest -v
+```
+
+## Interpretation and limitations
+
+The test is retrospective. The input schedule is assumed to be available ahead of time. The reporting gap is a sensitivity assumption, not proof that the training data was published by the forecast date. BTS describes its reporting and release process [here](https://www.bts.gov/explore-topics-and-geography/topics/airline-time-performance-and-causes-flight-delays). Data covers reporting carriers and does not represent all flights.
+
+The BTS flight date generally represents the departure date. An overnight flight can therefore appear on a different date from its scheduled arrival. Cancelled and diverted flights are attributed to the original scheduled destination and hour. The program does not use weather or live flight updates.
+
+The customer multiplier is a user supplied scenario assumption, not an observed conversion rate. Vehicle and agent figures are hourly workload equivalents, not actual fleet availability, recommended staffing, or predicted bookings. The model should be compared with the baseline on real held out data before making claims about its usefulness.
